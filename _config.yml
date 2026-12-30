@@ -1,0 +1,8 @@
+title: LocalField
+description: Lean 4 formalizations, and tools that check them
+url: https://localfield.github.io
+# One line in your own words, shown under the title. Nothing is shown while it is empty.
+intro: ""
+permalink: /posts/:year-:month-:day-:title/
+markdown: kramdown
+exclude: [README.md, LICENSE]

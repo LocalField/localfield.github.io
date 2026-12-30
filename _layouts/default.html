@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ page.excerpt | default: site.description | strip_html | normalize_whitespace | truncate: 160 | escape }}">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+</head>
+<body>
+{{ content }}
+<footer>
+<p>Brody · <a href="mailto:Brody01728@gmail.com">Brody01728@gmail.com</a> ·
+<a href="https://orcid.org/0009-0007-8604-5996">ORCID</a> ·
+<a href="https://github.com/LocalField">GitHub</a></p>
+</footer>
+</body>
+</html>

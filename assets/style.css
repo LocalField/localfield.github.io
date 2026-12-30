@@ -1,0 +1,33 @@
+:root {
+  --bg: #ffffff; --fg: #1b1f24; --quiet: #57606a; --rule: #d7dce1; --link: #14509e; --code: #f4f6f8;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #14171a; --fg: #e3e6e9; --quiet: #9aa4ae; --rule: #30363c; --link: #8cb8f2; --code: #1d2125; }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0 auto; padding: 3.5rem 1.25rem 3rem; max-width: 46rem;
+  background: var(--bg); color: var(--fg);
+  font: 1.0625rem/1.6 Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+  font-variant-numeric: lining-nums;
+}
+h1, h2, h3 { line-height: 1.2; font-weight: 600; text-wrap: balance; }
+h1 { margin: 0; font-size: 2.25rem; letter-spacing: -0.01em; }
+h2 { margin: 3rem 0 0; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 1.0625rem; color: var(--quiet); }
+h3 { margin: 2rem 0 0; font-size: 1.375rem; }
+p { margin: 0.5rem 0; }
+a { color: var(--link); text-underline-offset: 0.15em; text-decoration-thickness: 1px; }
+a:focus-visible, pre:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.intro { font-size: 1.25rem; }
+.home, .date, .doi, footer, time { color: var(--quiet); font-size: 0.9375rem; }
+code, pre { font-family: "JuliaMono", "Cascadia Code", "DejaVu Sans Mono", Menlo, Consolas, monospace; font-size: 0.875em; font-variant-ligatures: none; }
+pre { margin: 0.75rem 0; padding: 0.75rem 1rem; overflow-x: auto; background: var(--code); line-height: 1.5; font-size: 0.8125rem; }
+pre code { font-size: inherit; }
+section > p:last-child { margin-top: 2.5rem; }
+.posts { margin: 1rem 0 0; padding: 0; list-style: none; }
+.posts li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1rem; margin: 0.5rem 0; }
+.posts time { min-width: 9.5rem; }
+.post { margin-top: 2rem; }
+.post h2 { border: 0; padding: 0; color: inherit; font-size: 1.375rem; }
+.post img { max-width: 100%; height: auto; }
+footer { margin-top: 3.5rem; padding-top: 1rem; border-top: 1px solid var(--rule); }

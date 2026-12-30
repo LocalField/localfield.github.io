@@ -1,0 +1,40 @@
+# One entry per public repository, in the order shown. `lean` quotes the repository.
+- name: ccm-spectral-prover
+  about: >-
+    The finite spectral triple of the Standard Model (Chamseddine, Connes, Marcolli) for one generation, and its product
+    with a fuzzy (0,4) geometry. Lean proves which Dirac operators are allowed. PyTorch gives the same operators as a
+    differentiable object.
+  doi: 10.5281/zenodo.25644672
+  lean: |-
+    theorem isCCMDirac_iff_modelOp (D : HFGen →ₗ[ℝ] HFGen) :
+        IsCCMDirac D ↔ ∃ θ : Fin 10 → ℝ, D = modelOp θ
+
+- name: weight-relations
+  about: >-
+    Exact symmetry groups of transformer attention and of the residual stream, proved in Lean, and a toolkit that measures
+    them in Qwen checkpoints from the weights alone.
+  doi: 10.5281/zenodo.25583308
+  lean: |-
+    theorem commutes_all_rope_iff (θ : ι → ℝ)
+        (hcos : Function.Injective (fun i => Real.cos (θ i)))
+        (hsin : ∀ i, Real.sin (θ i) ≠ 0)
+        (A : Matrix (Fin 2 × ι) (Fin 2 × ι) ℝ) :
+        (∀ δ : ℝ, Commute A (rope θ δ)) ↔ IsPlaneScaledRotation A
+
+- name: statement-check
+  about: >-
+    Does an AI-written Lean statement say what was asked? The checker compares it with a theorem you already trust, and the
+    Lean kernel checks every acceptance and every refutation.
+  doi: 10.5281/zenodo.25702699
+  lean: |-
+    #check_statement (∀ a b : ℕ, b + a = a + b) against Nat.add_comm
+    -- ACCEPTED (level 2)
+    #check_statement True against Nat.add_comm
+    -- NO VERDICT (not accepted)
+
+- name: compatibility
+  about: >-
+    A library of worked Lean files: Salem numbers and Lehmer's polynomial, harmonic Maass forms, entropy and thermal states
+    in finite dimension, exponential-algebraic closedness.
+  lean: |-
+    theorem exists_isSalem : ∃ lam : ℝ, 1 < lam ∧ aeval lam lehmerPoly = 0 ∧ IsSalem lam

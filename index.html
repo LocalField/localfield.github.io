@@ -1,0 +1,33 @@
+---
+layout: default
+---
+<header>
+<h1>{{ site.title }}</h1>
+{% if site.intro and site.intro != "" %}<p class="intro">{{ site.intro | escape }}</p>{% endif %}
+</header>
+<main>
+<section aria-labelledby="repos">
+<h2 id="repos">Repositories</h2>
+{% for r in site.data.repos %}
+<article>
+<h3><a href="https://github.com/LocalField/{{ r.name }}">{{ r.name }}</a></h3>
+<p>{{ r.about | escape }}</p>
+<pre tabindex="0"><code>{{ r.lean | escape }}</code></pre>
+{% if r.doi %}<p class="doi">DOI <a href="https://doi.org/{{ r.doi }}">{{ r.doi }}</a></p>{% endif %}
+</article>
+{% endfor %}
+<p>Every proof is checked by the Lean kernel. None uses <code>sorry</code>, or an axiom beyond Lean's standard three:
+<code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. The license is Apache-2.0 throughout.</p>
+</section>
+{% if site.posts.size > 0 %}
+<section aria-labelledby="posts">
+<h2 id="posts">Posts</h2>
+<ul class="posts">
+{% for p in site.posts %}
+<li><time datetime="{{ p.date | date: '%Y-%m-%d' }}">{{ p.date | date: '%-d %B %Y' }}</time>
+<a href="{{ p.url | relative_url }}">{{ p.title | escape }}</a></li>
+{% endfor %}
+</ul>
+</section>
+{% endif %}
+</main>
