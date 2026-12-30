@@ -36,5 +36,6 @@
   about: >-
     A library of worked Lean files: Salem numbers and Lehmer's polynomial, harmonic Maass forms, entropy and thermal states
     in finite dimension, exponential-algebraic closedness.
+  doi: 10.5281/zenodo.25782171
   lean: |-
     theorem exists_isSalem : ∃ lam : ℝ, 1 < lam ∧ aeval lam lehmerPoly = 0 ∧ IsSalem lam
