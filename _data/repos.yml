@@ -32,7 +32,7 @@
     #check_statement True against Nat.add_comm
     -- NO VERDICT (not accepted)
 
-- name: compatibility
+- name: spectral-arithmetic
   about: >-
     A library of worked Lean files: Salem numbers and Lehmer's polynomial, harmonic Maass forms, entropy and thermal states
     in finite dimension, exponential-algebraic closedness.
