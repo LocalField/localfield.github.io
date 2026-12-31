@@ -25,6 +25,7 @@
   about: >-
     What a transformer computes, and what its attention patterns can and cannot show. The main result is a small compiled
     transformer, softmax included, proved to give the right answer on every one of its 32 inputs.
+  doi: 10.5281/zenodo.25819273
   lean: |-
     theorem real_decodes_all : ∀ k < 32, DecodesTo (inputs.getD k []) (answers.getD k 0)
 
@@ -43,6 +44,7 @@
   about: >-
     Proof search in Lean for language models that run on your own computer. It checks that each proof really proves the
     statement that was asked, and it turns any Lean library into a benchmark.
+  doi: 10.5281/zenodo.25819274
   lean: |-
     python -m proof_search.prove "∀ a b : ℕ, a + b = b + a"
 
@@ -58,6 +60,7 @@
   about: >-
     Short proofs on top of other people's Lean libraries: sharp entropic uncertainty, VP and VNP, Vaught's conjecture,
     Bombieri–Lang, Connes embedding.
+  doi: 10.5281/zenodo.25819277
   lean: |-
     theorem entropic_uncertainty_real (φ : 𝓢(ℝ, ℂ)) (hφ : ∫ x, ‖φ x‖ ^ 2 = 1) :
         Real.log (Real.exp 1 / 2) ≤
