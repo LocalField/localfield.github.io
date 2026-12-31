@@ -21,6 +21,13 @@
         (A : Matrix (Fin 2 × ι) (Fin 2 × ι) ℝ) :
         (∀ δ : ℝ, Commute A (rope θ δ)) ↔ IsPlaneScaledRotation A
 
+- name: mechanisms
+  about: >-
+    What a transformer computes, and what its attention patterns can and cannot show. The main result is a small compiled
+    transformer, softmax included, proved to give the right answer on every one of its 32 inputs.
+  lean: |-
+    theorem real_decodes_all : ∀ k < 32, DecodesTo (inputs.getD k []) (answers.getD k 0)
+
 - name: statement-check
   about: >-
     Does an AI-written Lean statement say what was asked? The checker compares it with a theorem you already trust, and the
@@ -32,6 +39,13 @@
     #check_statement True against Nat.add_comm
     -- NO VERDICT (not accepted)
 
+- name: proof-search
+  about: >-
+    Proof search in Lean for language models that run on your own computer. It checks that each proof really proves the
+    statement that was asked, and it turns any Lean library into a benchmark.
+  lean: |-
+    python -m proof_search.prove "∀ a b : ℕ, a + b = b + a"
+
 - name: spectral-arithmetic
   about: >-
     A library of worked Lean files: Salem numbers and Lehmer's polynomial, harmonic Maass forms, entropy and thermal states
@@ -39,3 +53,12 @@
   doi: 10.5281/zenodo.25782171
   lean: |-
     theorem exists_isSalem : ∃ lam : ℝ, 1 < lam ∧ aeval lam lehmerPoly = 0 ∧ IsSalem lam
+
+- name: follow-ups
+  about: >-
+    Short proofs on top of other people's Lean libraries: sharp entropic uncertainty, VP and VNP, Vaught's conjecture,
+    Bombieri–Lang, Connes embedding.
+  lean: |-
+    theorem entropic_uncertainty_real (φ : 𝓢(ℝ, ℂ)) (hφ : ∫ x, ‖φ x‖ ^ 2 = 1) :
+        Real.log (Real.exp 1 / 2) ≤
+          (∫ x, Real.negMulLog (‖φ x‖ ^ 2)) + ∫ ξ, Real.negMulLog (‖𝓕 φ ξ‖ ^ 2)
